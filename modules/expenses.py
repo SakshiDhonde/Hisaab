@@ -1,9 +1,10 @@
+ 
 from db import get_connection
 from modules.splitting import split_equal, split_exact, split_percent
 
 
 def add_expense(group_id, paid_by, description, total_amount,
-               split_type="equal", split_data=None):
+                split_type="equal", split_data=None):
 
     if split_data is None:
         split_data = {}
@@ -48,8 +49,9 @@ def add_expense(group_id, paid_by, description, total_amount,
         cursor.execute(
             """
             INSERT INTO expenses
-            (group_id, paid_by, description, total_amount, split_type)
-            VALUES (%s, %s, %s, %s, %s)
+            (group_id, paid_by, description, total_amount,
+             split_type, expense_date)
+            VALUES (%s, %s, %s, %s, %s, CURDATE())
             """,
             (group_id, paid_by, description, total_amount, split_type)
         )
